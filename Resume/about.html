@@ -5,7 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
-    <title>Portfolio</title>
+    <title>About - Priyanshu Gupta</title>
+    <style>
+      /* Arrow bounce animation */
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .bounce-arrow {
+        animation: bounce 2s infinite;
+      }
+
+      /* Buffering/loading animation */
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading-spinner {
+        animation: spin 1s linear infinite;
+      }
+
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
   </head>
   <body class="bg-image">
     <div class="flex flex-col items-center xs:mb-32">
@@ -20,7 +61,7 @@
             stroke-linejoin="round"
             class="h-32 w-32 text-green-500 pt-3"
           />
-          <span class="sr-only">Acme Inc</span>
+          <span class="sr-only">Priyanshu Gupta</span>
         </a>
         <form class="flex-1 mx-auto sm:flex-initial">
           <div class="relative"></div>
@@ -28,13 +69,57 @@
         <nav>
           <button
             onclick="window.location.href='https://drive.google.com/file/d/1K51QFAp5sIkQyKcwyOyWMtfSX1QZBHv6/view?usp=sharing';"
-            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 ml-auto bg-gradient-to-r from-green-400 via-blue-500 to-purple-500"
+            class="inline-flex text-white items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 ml-auto bg-gradient-to-r from-green-400 via-blue-500 to-purple-500"
           >
             Resume
           </button>
         </nav>
       </div>
-      <section class="w-full pt-12 pb-32 md:pt-24 lg:pt-32">
+
+      <!-- Desktop Arrow - Top of About Me Section -->
+      <div class="hidden lg:flex flex-col items-center pt-8 pb-4">
+        <button
+          id="scrollArrowDesktop"
+          onclick="scrollToExperience()"
+          class="bounce-arrow cursor-pointer focus:outline-none group"
+        >
+          <svg
+            id="arrowIconDesktop"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-white group-hover:text-green-400 transition-colors duration-300"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <!-- Loading spinner (hidden by default) -->
+          <svg
+            id="loadingSpinnerDesktop"
+            class="loading-spinner text-green-400 hidden"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12a9 9 0 11-6.219-8.56" />
+          </svg>
+        </button>
+        <p class="text-gray-400 text-sm mt-2">Scroll to see my journey</p>
+      </div>
+
+      <!-- About Me Section -->
+      <section class="w-full pt-4 lg:pt-0 pb-24 md:pb-24 lg:pb-32">
         <div
           class="container space-y-12 xs:pb-10 px-4 md:px-6 w-full flex justify-center"
         >
@@ -42,11 +127,11 @@
             class="flex flex-col lg:xl:flex-row justify-around items-center space-x-8 w-3/4 lg:mx-auto"
           >
             <img
-              alt="Profile Picture"
+              alt="Priyanshu Gupta Profile Picture"
               class="hero-image"
               src="/assets/imu.png"
             />
-            <div class="space-y-4 text-right xs:pb-32">
+            <div class="space-y-4 text-right xs:pb-16">
               <div>
                 <h1
                   class="mt-3 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-white heading"
@@ -56,26 +141,299 @@
                 <p
                   class="max-w-[900px] text-white md:text-lg lg:text-base xl:text-xl pt-5"
                 >
-                  MY PROGRAMMING JOURNEY STARTED IN 2022. SINCE THEN, I'VE
-                  RAPIDLY IMMERSED MYSELF IN THE WORLD OF CODING. WHILE
-                  RELATIVELY NEW TO THE FIELD, I'VE SWIFTLY ACQUIRED SKILLS AND
-                  UNDERTAKEN VARIOUS PROJECTS, SHOWCASING A DETERMINED
-                  COMMITMENT TO MASTERING PROGRAMMING. I AM EXCITED TO CONTINUE
-                  THIS JOURNEY, BRINGING FRESH PERSPECTIVES AND INNOVATIVE
-                  SOLUTIONS TO THE EVER-EVOLVING LANDSCAPE OF TECHNOLOGY.
+                  Hi, I'm Priyanshu Gupta, a passionate Computer Engineering
+                  student at Thadomal Shahani Engineering College, Mumbai, with
+                  a CGPA of 8.9/10.0. My programming journey began in 2022, and
+                  since then, I've rapidly immersed myself in full-stack
+                  development, working with modern technologies like React,
+                  Next.js, Node.js, and Python.
+                  <br /><br />
+                  Currently working as a freelance Full Stack Developer, I
+                  specialize in creating responsive web applications and
+                  innovative solutions for clients. My experience spans across
+                  multiple internships where I've built APIs, led development
+                  teams, and created innovative solutions for real-world
+                  problems.
                 </p>
               </div>
-              <!-- <div class="flex space-x-6">
-                <button
-                  class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-primary/90 h-10 px-4 py-2 bg-green-500 text-white"
-                >
-                  Contact Me
-                </button>
-              </div> -->
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Mobile/Tablet Scroll Down Arrow - Bottom Position -->
+      <div class="flex flex-col items-center pb-16 lg:hidden">
+        <button
+          id="scrollArrowMobile"
+          onclick="scrollToExperience()"
+          class="bounce-arrow cursor-pointer focus:outline-none group"
+        >
+          <svg
+            id="arrowIconMobile"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-white group-hover:text-green-400 transition-colors duration-300"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <!-- Loading spinner (hidden by default) -->
+          <svg
+            id="loadingSpinnerMobile"
+            class="loading-spinner text-green-400 hidden"
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12a9 9 0 11-6.219-8.56" />
+          </svg>
+        </button>
+        <p class="text-gray-400 text-sm mt-2">Scroll to see my journey</p>
+      </div>
+
+      <!-- Experience Timeline Section -->
+      <section id="experience-section" class="w-full pb-32">
+        <div class="container px-4 md:px-6 w-full flex justify-center">
+          <div class="w-3/4 lg:mx-auto">
+            <h2
+              class="mt-3 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-white heading text-center mb-16"
+            >
+              Professional Experience
+            </h2>
+
+            <!-- Timeline Container -->
+            <div class="relative">
+              <!-- Vertical Line -->
+              <div
+                class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-green-400 via-blue-500 to-purple-500 h-full"
+              ></div>
+
+              <!-- Timeline Items -->
+              <div class="space-y-12">
+                <!-- Freelancer (Current) -->
+                <div class="relative flex items-center">
+                  <div class="flex-1 pr-8">
+                    <div
+                      class="bg-[#2B2B2B] p-6 rounded-lg border border-gray-600 shadow-lg text-left"
+                    >
+                      <div class="flex justify-between items-start mb-3">
+                        <div>
+                          <h3 class="text-xl font-bold text-white">
+                            Full Stack Developer
+                          </h3>
+                          <p class="text-green-400 font-semibold">Freelancer</p>
+                        </div>
+                        <span
+                          class="bg-green-500 text-white px-3 py-1 rounded-full text-sm"
+                          >Current</span
+                        >
+                      </div>
+                      <p class="text-gray-300 text-sm mb-3">
+                        April 2025 - Present
+                      </p>
+                      <ul class="text-gray-300 text-sm space-y-2">
+                        <li>
+                          • Developing custom web applications for clients using
+                          modern technologies
+                        </li>
+                        <li>
+                          • Specializing in React, Next.js, Node.js, and
+                          full-stack development
+                        </li>
+                        <li>
+                          • Providing end-to-end solutions from design to
+                          deployment
+                        </li>
+                        <li>
+                          • Managing multiple client projects with focus on
+                          quality and timely delivery
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Dot -->
+                  <div
+                    class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-400 rounded-full border-4 border-white z-10"
+                  ></div>
+
+                  <div class="flex-1 pl-8"></div>
+                </div>
+
+                <!-- Yoliday LLP -->
+                <div class="relative flex items-center">
+                  <div class="flex-1 pr-8"></div>
+
+                  <!-- Timeline Dot -->
+                  <div
+                    class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-white z-10"
+                  ></div>
+
+                  <div class="flex-1 pl-8">
+                    <div
+                      class="bg-[#2B2B2B] p-6 rounded-lg border border-gray-600 shadow-lg text-left"
+                    >
+                      <div class="mb-3">
+                        <h3 class="text-xl font-bold text-white">
+                          Full Stack Developer Intern
+                        </h3>
+                        <p class="text-blue-400 font-semibold">Yoliday LLP</p>
+                      </div>
+                      <p class="text-gray-300 text-sm mb-3">
+                        Nov 2024 - April 2025
+                      </p>
+                      <ul class="text-gray-300 text-sm space-y-2">
+                        <li>
+                          • Developed responsive frontend for Yoliday's guest
+                          application and Eklayva.me using NextJS, React,
+                          Tailwind CSS
+                        </li>
+                        <li>
+                          • Participated in product design discussions and
+                          implemented responsive user interfaces
+                        </li>
+                        <li>
+                          • Worked with TypeScript for type safety and Zustand
+                          for state management
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tech It Easy -->
+                <div class="relative flex items-center">
+                  <div class="flex-1 pr-8">
+                    <div
+                      class="bg-[#2B2B2B] p-6 rounded-lg border border-gray-600 shadow-lg text-left"
+                    >
+                      <div class="mb-3">
+                        <h3 class="text-xl font-bold text-white">
+                          Full Stack Developer Intern
+                        </h3>
+                        <p class="text-purple-400 font-semibold">
+                          Tech It Easy
+                        </p>
+                      </div>
+                      <p class="text-gray-300 text-sm mb-3">
+                        Jun 2024 - Aug 2024
+                      </p>
+                      <ul class="text-gray-300 text-sm space-y-2">
+                        <li>
+                          • Designed comprehensive API endpoints using FastAPI
+                          and Python
+                        </li>
+                        <li>
+                          • Architected backend system for procurement software
+                        </li>
+                        <li>
+                          • Contributed to multiple production projects with bug
+                          fixes and new features
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Dot -->
+                  <div
+                    class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-500 rounded-full border-4 border-white z-10"
+                  ></div>
+
+                  <div class="flex-1 pl-8"></div>
+                </div>
+
+                <!-- SaralTech -->
+                <div class="relative flex items-center">
+                  <div class="flex-1 pr-8"></div>
+
+                  <!-- Timeline Dot -->
+                  <div
+                    class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-orange-500 rounded-full border-4 border-white z-10"
+                  ></div>
+
+                  <div class="flex-1 pl-8">
+                    <div
+                      class="bg-[#2B2B2B] p-6 rounded-lg border border-gray-600 shadow-lg text-left"
+                    >
+                      <div class="mb-3">
+                        <h3 class="text-xl font-bold text-white">SDE Intern</h3>
+                        <p class="text-orange-400 font-semibold">SaralTech</p>
+                      </div>
+                      <p class="text-gray-300 text-sm mb-3">
+                        Mar 2024 - May 2024
+                      </p>
+                      <ul class="text-gray-300 text-sm space-y-2">
+                        <li>
+                          • Developed responsive front-end components using
+                          Next.js
+                        </li>
+                        <li>
+                          • Built RESTful APIs with Node.js and Express.js for
+                          client projects
+                        </li>
+                        <li>
+                          • Led development team as project lead, overseeing
+                          end-to-end development
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Education -->
+                <div class="relative flex items-center">
+                  <div class="flex-1 pr-8">
+                    <div
+                      class="bg-[#2B2B2B] p-6 rounded-lg border border-gray-600 shadow-lg text-left"
+                    >
+                      <div class="mb-3">
+                        <h3 class="text-xl font-bold text-white">
+                          Bachelor of Engineering
+                        </h3>
+                        <p class="text-yellow-400 font-semibold">
+                          Computer Engineering
+                        </p>
+                      </div>
+                      <p class="text-gray-300 text-sm mb-3">
+                        Dec 2021 - Jun 2025
+                      </p>
+                      <div class="text-gray-300 text-sm space-y-2">
+                        <p>• Thadomal Shahani Engineering College, Mumbai</p>
+                        <p>• CGPA: 8.9/10.0</p>
+                        <p>
+                          • Head of Publicity at Codestorm TSEC (Jul 2023 - Jun
+                          2024)
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Dot -->
+                  <div
+                    class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-yellow-500 rounded-full border-4 border-white z-10"
+                  ></div>
+
+                  <div class="flex-1 pl-8"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation Bar -->
       <div
         class="bg-black p-4 flex items-center space-x-8 fixed bottom-0 w-80 justify-center mb-8 text-white border rounded-full"
       >
@@ -181,5 +539,45 @@
         </a>
       </div>
     </div>
+
+    <script>
+      function scrollToExperience() {
+        // Handle both desktop and mobile arrows
+        const arrowDesktop = document.getElementById("arrowIconDesktop");
+        const spinnerDesktop = document.getElementById("loadingSpinnerDesktop");
+        const arrowMobile = document.getElementById("arrowIconMobile");
+        const spinnerMobile = document.getElementById("loadingSpinnerMobile");
+        const experienceSection = document.getElementById("experience-section");
+
+        // Show loading spinner for both versions
+        if (arrowDesktop && spinnerDesktop) {
+          arrowDesktop.classList.add("hidden");
+          spinnerDesktop.classList.remove("hidden");
+        }
+        if (arrowMobile && spinnerMobile) {
+          arrowMobile.classList.add("hidden");
+          spinnerMobile.classList.remove("hidden");
+        }
+
+        // Simulate loading delay
+        setTimeout(() => {
+          // Hide spinner and show arrow for both versions
+          if (arrowDesktop && spinnerDesktop) {
+            spinnerDesktop.classList.add("hidden");
+            arrowDesktop.classList.remove("hidden");
+          }
+          if (arrowMobile && spinnerMobile) {
+            spinnerMobile.classList.add("hidden");
+            arrowMobile.classList.remove("hidden");
+          }
+
+          // Scroll to experience section
+          experienceSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 800);
+      }
+    </script>
   </body>
 </html>

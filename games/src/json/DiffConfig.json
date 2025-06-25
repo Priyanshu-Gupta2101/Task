@@ -1,0 +1,57 @@
+{
+  "id": "beach-scene-001",
+  "image1": "/left_image.jpg",
+  "image2": "/modified.jpg",
+  "timeLimit": 240,
+  "pointsPerFind": 100,
+  "penaltyPerMiss": 25,
+  "differences": [
+    {
+      "id": "diff-001",
+      "shape": "circle",
+      "coordinates": {
+        "x": 450,
+        "y": 120,
+        "radius": 25
+      }
+    },
+    {
+      "id": "diff-002",
+      "shape": "rectangle",
+      "coordinates": {
+        "x": 200,
+        "y": 300,
+        "width": 60,
+        "height": 80
+      }
+    },
+    {
+      "id": "diff-003",
+      "shape": "circle",
+      "coordinates": {
+        "x": 600,
+        "y": 400,
+        "radius": 30
+      }
+    },
+    {
+      "id": "diff-004",
+      "shape": "triangle",
+      "coordinates": {
+        "x": 350,
+        "y": 450,
+        "width": 40,
+        "height": 35
+      }
+    },
+    {
+      "id": "diff-005",
+      "shape": "circle",
+      "coordinates": {
+        "x": 150,
+        "y": 500,
+        "radius": 20
+      }
+    }
+  ]
+}
