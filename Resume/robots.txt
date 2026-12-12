@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-ebon-three-67.vercel.app/sitemap.xml
