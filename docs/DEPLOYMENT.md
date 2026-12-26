@@ -13,7 +13,7 @@ Everything is deployed as **one Vercel project** from the **repo root**. `script
 | `/task/finance-tracker/` | `task/finance-tracker/` | Vite build |
 | `/task/templates/dashboard/` | `templates/dashboard/` | Vite build (client-side routes) |
 | `/task/templates/mobile/` | `templates/mobile/` | Expo web export (client-side routes) |
-| `/task/games/` | `task/games/` | **paused** (`"enabled": false` in `task/projects.json`) |
+| `/task/games/` | `task/games/` | Vite build (client-side routes) |
 
 Routing rules live in `vercel.json`:
 
@@ -49,7 +49,7 @@ npm run preview        # serves dist/ with the same redirects/rewrites as Vercel
 Open and click through:
 
 - `http://localhost:4173/`: the portfolio. "Lab" is in the header and the dock.
-- `http://localhost:4173/task/`: the hub. You should see 7 cards, no games, and filters for UI samples, Apps and Templates.
+- `http://localhost:4173/task/`: the hub. You should see 8 cards and filters for UI samples, Apps, Games and Templates.
 - Each `/task/<slug>/` from the table above.
 - A deep link such as `/task/templates/dashboard/users`. It should load the sign-in screen, **not** a 404.
 
@@ -88,7 +88,7 @@ A full build on Vercel takes roughly 3–6 minutes, mostly the per-app `npm ci` 
 SITE=https://portfolio-ebon-three-67.vercel.app
 for p in / /task /task/ /task/landing-page/ /task/website-builders/ /task/kanban/ \
          /task/storefront/ /task/finance-tracker/ /task/templates/dashboard/users \
-         /task/templates/mobile/ /sitemap.xml; do
+         /task/templates/mobile/ /task/games/quiz /sitemap.xml; do
   printf "%-36s %s\n" "$p" "$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")"
 done
 ```
@@ -110,7 +110,14 @@ Expect `308` for `/task` (redirect to `/task/`) and `200` everywhere else. Then 
 4. Run `npm run build && npm run preview` and check it.
 5. Optional: add a hub thumbnail at `task/_hub/thumbs/<slug-with-dashes>.jpg` (960×540). Without one, the card shows a styled placeholder.
 
-## 6. Re-enabling the games (when the revamp is verified)
+## 6. Pausing or re-enabling a project
+
+To take a project offline without deleting it (the games were paused this way once):
+
+- Set `"enabled": false` on its entry in `task/projects.json`. The build then skips it and hides it from the hub.
+- Remove its redirect, rewrite and cache-header entries from `vercel.json`.
+
+To bring the games back after pausing them:
 
 1. In `task/projects.json`, remove `"enabled": false` (and the `$note`) from the `games` entry.
 2. In `vercel.json`, put back:

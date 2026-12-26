@@ -18,13 +18,13 @@ I'm a full-stack developer (React, Next.js, TypeScript, Node.js, Python/FastAPI,
 | **Flowboard** | Kanban board with mouse, touch **and keyboard** drag-and-drop, WIP limits, filters, undo, dark mode | Vanilla JS, Pointer Events | [/task/kanban/](https://portfolio-ebon-three-67.vercel.app/task/kanban/) | [task/kanban](task/kanban) |
 | **Velmora** | E-commerce product page: SVG gallery and zoom, variants and stock states, cart drawer, delivery check, reviews, JSON-LD | Vanilla JS, SVG | [/task/storefront/](https://portfolio-ebon-three-67.vercel.app/task/storefront/) | [task/storefront](task/storefront) |
 | **Kosha** | Personal finance tracker: transactions, budgets, cash-flow charts, multi-currency, CSV import/export | React 19, TypeScript, Tailwind 4, SVG charts, Vitest | [/task/finance-tracker/](https://portfolio-ebon-three-67.vercel.app/task/finance-tracker/) | [task/finance-tracker](task/finance-tracker) |
-| **Pocket Playroom** 🚧 | Mini-games arcade: quiz, memory, typing, maze, spot the difference and more | React 19, TypeScript, Tailwind 4, React Router | *coming soon* at `/task/games/` | [task/games](task/games) |
+| **Pocket Playroom** | Mini-games arcade: quiz, memory, typing, maze, spot the difference and more | React 19, TypeScript, Tailwind 4, React Router | [/task/games/](https://portfolio-ebon-three-67.vercel.app/task/games/) | [task/games](task/games) |
 
 All brands, products and people in the samples are fictional.
 
-### 🎮 Games (coming soon)
+### 🎮 Games
 
-The games arcade is being rebuilt and will be live at `/task/games/` once it's tested. The planned games are:
+Pocket Playroom is a small arcade of brain games, playable with a mouse, keyboard or touch:
 
 | Route | Game |
 |---|---|
@@ -82,7 +82,7 @@ Each template's README covers adding pages, connecting a real API, rebranding an
 │   ├── kanban/          # static
 │   ├── storefront/      # static
 │   ├── finance-tracker/ # Vite + React
-│   └── games/           # Vite + React (paused)
+│   └── games/           # Vite + React
 ├── templates/
 │   ├── dashboard/       # Vite + React starter (also deployed as a demo)
 │   └── mobile/          # Expo starter (web export deployed as a preview)

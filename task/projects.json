@@ -79,20 +79,19 @@
     },
     {
       "slug": "games",
-      "title": "Mini Games Arcade",
-      "description": "A collection of mini-games: quiz, memory, typing, maze, spot the difference and more.",
+      "title": "Pocket Playroom — Mini Games",
+      "description": "Eight bite-sized brain games, from memory and maze to spot the difference, playable by mouse, keyboard or touch.",
       "category": "game",
       "tags": [
-        "React",
+        "React 19",
         "TypeScript",
-        "Tailwind CSS"
+        "Tailwind CSS 4",
+        "React Router"
       ],
       "kind": "vite",
       "dir": "task/games",
       "spa": true,
-      "featured": true,
-      "enabled": false,
-      "$note": "Paused: the revamp is code-complete but not yet built/verified. To publish, set enabled=true and restore its redirect + rewrite in vercel.json (see docs/DEPLOYMENT.md §6)."
+      "featured": true
     },
     {
       "slug": "templates/dashboard",
