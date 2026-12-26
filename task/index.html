@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab — UI Samples, Apps &amp; Starter Templates | Priyanshu Gupta</title>
+    <meta name="description" content="Live, interactive UI samples, small apps and clone-and-go React / React Native starter templates by full-stack developer Priyanshu Gupta — each with source code." />
+    <meta name="author" content="Priyanshu Gupta" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://portfolio-ebon-three-67.vercel.app/task/" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Priyanshu Gupta" />
+    <meta property="og:url" content="https://portfolio-ebon-three-67.vercel.app/task/" />
+    <meta property="og:title" content="The Lab — samples, apps &amp; templates by Priyanshu Gupta" />
+    <meta property="og:description" content="Live, interactive UI samples, small apps and clone-and-go React / React Native starter templates by full-stack developer Priyanshu Gupta — each with source code." />
+    <meta property="og:image" content="https://portfolio-ebon-three-67.vercel.app/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Permanent+Marker&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+
+    <link rel="stylesheet" href="/task/_hub/hub.css" />
+    <!-- @jsonld -->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/" aria-label="Priyanshu Gupta — Home">
+          <img src="/assets/logo.png" alt="" width="58" height="58" />
+          <span>Priyanshu Gupta</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/projects.html">Work</a></li>
+            <li><a href="/task/" aria-current="page">Lab</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/skills.html">Skills</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Open to work</span>
+          <a class="btn btn--ghost btn--sm" href="/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn--primary btn--sm" href="/contact.html">Let's talk</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="container page-hero">
+        <ol class="breadcrumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Lab</li>
+        </ol>
+        <span class="eyebrow">The Lab</span>
+        <h1 class="title heading">Samples, apps &amp; templates</h1>
+        <p class="lead" style="max-width: 680px">
+          Live builds you can open and play with right here: UI samples, small apps and
+          starter templates I use to kick off client projects. Each one links to its source code.
+        </p>
+        <ul class="hub-stats" aria-label="Lab at a glance">
+          <!-- @stats -->
+        </ul>
+      </section>
+
+      <section class="container" aria-label="Projects" style="padding-bottom: clamp(56px, 8vw, 96px)">
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="ui" aria-pressed="false">UI samples</button>
+          <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps</button>
+          <button class="filter" type="button" data-filter="game" aria-pressed="false">Games</button>
+          <button class="filter" type="button" data-filter="template" aria-pressed="false">Templates</button>
+        </div>
+        <div class="projects">
+          <!-- @projects -->
+        </div>
+      </section>
+
+      <section id="templates" class="container section--tight" aria-labelledby="tpl-title">
+        <div class="section-head reveal">
+          <span class="eyebrow">For developers</span>
+          <h2 id="tpl-title" class="title">Start a project in one command</h2>
+          <p class="lead">The starter templates are standalone. Copy one into a new folder without cloning the whole repo:</p>
+        </div>
+        <div class="grid grid--2">
+          <div class="card reveal">
+            <h3>Dashboard (React + Vite)</h3>
+            <p>Auth, layout, data table, forms, charts and a swappable mock API.</p>
+            <pre class="cmd"><code>npx degit Priyanshu-Gupta2101/Task/templates/dashboard my-app
+cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
+          </div>
+          <div class="card reveal">
+            <h3>Mobile app (Expo + React Native)</h3>
+            <p>Expo Router, auth flow, tabs, lists, forms and EAS build profiles.</p>
+            <pre class="cmd"><code>npx degit Priyanshu-Gupta2101/Task/templates/mobile my-app
+cd my-app &amp;&amp; npm install &amp;&amp; npx expo start</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section--tight" aria-labelledby="cta-title">
+        <div class="cta reveal">
+          <h2 id="cta-title" class="heading">Want something like this?</h2>
+          <p>I build fast, polished web apps for clients and teams. Let's talk about yours.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/contact.html?type=project">Start a project</a>
+            <a class="btn btn--ghost" href="https://github.com/Priyanshu-Gupta2101/Task" target="_blank" rel="noopener">Browse the repo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span data-year>2026</span> Priyanshu Gupta · Full-Stack Developer, Mumbai</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Priyanshu-Gupta2101" target="_blank" rel="noopener me">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/priyanshu-gupta-2ab301224/" target="_blank" rel="noopener me">LinkedIn</a></li>
+          <li><a href="https://ekka.me/pg" target="_blank" rel="noopener me">Ekka</a></li>
+          <li><a href="/Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+          <li><a href="mailto:notmeduh420@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <nav class="dock" aria-label="Quick navigation">
+      <a href="/" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14.5 8"/></svg>
+        <span class="tip">Home</span>
+      </a>
+      <a href="/about.html" aria-label="About me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        <span class="tip">About me</span>
+      </a>
+      <a href="/skills.html" aria-label="Skills">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 11a1 1 0 1 1 2 0v1a1 1 0 1 1-2 0zm6-4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0zM7 9a1 1 0 0 1 2 0v3a1 1 0 1 1-2 0z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></svg>
+        <span class="tip">Skills</span>
+      </a>
+      <a href="/projects.html" aria-label="Projects">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 16s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-5.95a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/><path d="M2 1a2 2 0 0 0-2 2v9.5A1.5 1.5 0 0 0 1.5 14h.653a5.4 5.4 0 0 1 1.066-2H1V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v9h-2.219c.554.654.89 1.373 1.066 2h.653a1.5 1.5 0 0 0 1.5-1.5V3a2 2 0 0 0-2-2z"/></svg>
+        <span class="tip">Projects</span>
+      </a>
+      <a href="/task/" aria-current="page" aria-label="Lab: samples, apps and templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+        <span class="tip">Lab</span>
+      </a>
+      <a href="/contact.html" aria-label="Contact me">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>
+        <span class="tip">Contact me</span>
+      </a>
+    </nav>
+
+    <script src="/main.js" defer></script>
+  </body>
+</html>

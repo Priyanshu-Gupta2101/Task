@@ -1,0 +1,129 @@
+{
+  "$comment": "Single source of truth for everything served under /task. Read by scripts/build.mjs (build + hub page + sitemap). Order here = order on the hub.",
+  "projects": [
+    {
+      "slug": "landing-page",
+      "title": "Vaultline — Landing Page",
+      "description": "Marketing site for a fictional DeFi asset platform: pricing toggle, FAQ, animated hero and an accessible mobile menu.",
+      "category": "ui",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "kind": "static",
+      "dir": "task/landing-page",
+      "featured": false
+    },
+    {
+      "slug": "website-builders",
+      "title": "Shortlisted — Website Builder Reviews",
+      "description": "Editorial review page ranking website builders, with live sort, filters, search, expandable reviews and a top-3 table.",
+      "category": "ui",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "Vite",
+        "Accessibility"
+      ],
+      "kind": "vite",
+      "dir": "task/website-builders",
+      "featured": false
+    },
+    {
+      "slug": "kanban",
+      "title": "Flowboard — Kanban Board",
+      "description": "Accessible kanban board with mouse, touch and keyboard drag-and-drop, filters, WIP limits, undo and dark mode.",
+      "category": "ui",
+      "tags": [
+        "Vanilla JS",
+        "Pointer Events",
+        "Accessibility",
+        "localStorage"
+      ],
+      "kind": "static",
+      "dir": "task/kanban",
+      "featured": true
+    },
+    {
+      "slug": "storefront",
+      "title": "Velmora — Product Detail Page",
+      "description": "Premium headphone product page with SVG gallery and zoom, variant stock states, cart drawer, delivery check and reviews.",
+      "category": "ui",
+      "tags": [
+        "Vanilla JS",
+        "SVG",
+        "E-commerce",
+        "JSON-LD"
+      ],
+      "kind": "static",
+      "dir": "task/storefront",
+      "featured": false
+    },
+    {
+      "slug": "finance-tracker",
+      "title": "Kosha — Personal Finance Tracker",
+      "description": "Fintech-style budget tracker: transactions, category budgets, cash-flow charts, multi-currency and CSV — all in-browser.",
+      "category": "app",
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Tailwind 4",
+        "SVG charts",
+        "Vitest"
+      ],
+      "kind": "vite",
+      "dir": "task/finance-tracker",
+      "featured": true
+    },
+    {
+      "slug": "games",
+      "title": "Mini Games Arcade",
+      "description": "A collection of mini-games: quiz, memory, typing, maze, spot the difference and more.",
+      "category": "game",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "kind": "vite",
+      "dir": "task/games",
+      "spa": true,
+      "featured": true,
+      "enabled": false,
+      "$note": "Paused: the revamp is code-complete but not yet built/verified. To publish, set enabled=true and restore its redirect + rewrite in vercel.json (see docs/DEPLOYMENT.md §6)."
+    },
+    {
+      "slug": "templates/dashboard",
+      "title": "Dashboard Starter Template",
+      "description": "Clone-and-go admin dashboard: auth, data tables, forms, charts and a mock API you can swap for a real one.",
+      "category": "template",
+      "tags": [
+        "React",
+        "TypeScript",
+        "TanStack Query",
+        "Tailwind CSS"
+      ],
+      "kind": "vite",
+      "dir": "templates/dashboard",
+      "spa": true,
+      "featured": false
+    },
+    {
+      "slug": "templates/mobile",
+      "title": "Mobile App Starter (Expo)",
+      "description": "React Native starter with Expo Router, auth flow, tabs, lists, forms and EAS build profiles (web preview).",
+      "category": "template",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ],
+      "kind": "expo",
+      "dir": "templates/mobile",
+      "spa": true,
+      "featured": false
+    }
+  ]
+}

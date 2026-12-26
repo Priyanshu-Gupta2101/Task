@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Each app is installed by scripts/build.mjs'",
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/task", "destination": "/task/", "permanent": true },
+    { "source": "/task/landing-page", "destination": "/task/landing-page/", "permanent": true },
+    { "source": "/task/website-builders", "destination": "/task/website-builders/", "permanent": true },
+    { "source": "/task/kanban", "destination": "/task/kanban/", "permanent": true },
+    { "source": "/task/storefront", "destination": "/task/storefront/", "permanent": true },
+    { "source": "/task/finance-tracker", "destination": "/task/finance-tracker/", "permanent": true },
+    { "source": "/task/templates/dashboard", "destination": "/task/templates/dashboard/", "permanent": true },
+    { "source": "/task/templates/mobile", "destination": "/task/templates/mobile/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/task/templates/dashboard/:path*", "destination": "/task/templates/dashboard/index.html" },
+    { "source": "/task/templates/mobile/:path*", "destination": "/task/templates/mobile/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/task/(website-builders|finance-tracker|templates/dashboard)/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/task/templates/mobile/_expo/static/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flowboard — Kanban task board</title>
+  <meta name="description" content="Flowboard is a fast, accessible kanban board: drag-and-drop cards with mouse, touch or keyboard, labels, priorities, due dates, filters and dark mode.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('flowboard:theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to board</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <img src="./assets/favicon.svg" alt="" width="28" height="28">
+      <div>
+        <p class="brand-name">Flowboard</p>
+        <h1 class="board-name">Nimbus 2.0 launch</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost hide-sm" id="help-btn" aria-keyshortcuts="?">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
+        Shortcuts
+      </button>
+      <button type="button" class="btn btn-ghost" id="reset-btn">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset demo</span>
+      </button>
+      <button type="button" class="icon-btn icon-btn-lg" id="theme-btn" aria-label="Switch to dark theme">
+        <svg class="i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary" id="new-card-btn" aria-keyshortcuts="n">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New card</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar" role="search">
+    <div class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="search">Search cards</label>
+      <input id="search" type="search" placeholder="Search cards…" autocomplete="off" aria-keyshortcuts="/">
+      <kbd class="hide-sm" aria-hidden="true">/</kbd>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filter by label" id="label-filters"></div>
+    <div class="filter-priority">
+      <label for="priority-filter">Priority</label>
+      <select id="priority-filter">
+        <option value="all">Any</option>
+        <option value="urgent">Urgent</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <button type="button" class="btn btn-link" id="clear-filters" hidden>Clear filters</button>
+    <p class="filter-summary" id="filter-summary" aria-live="polite"></p>
+  </div>
+
+  <main class="board" id="board" tabindex="-1" aria-label="Board columns"></main>
+
+  <!-- Card create/edit dialog -->
+  <dialog class="modal" id="card-dialog" aria-labelledby="card-dialog-title">
+    <form id="card-form" method="dialog" novalidate>
+      <header class="modal-head">
+        <h2 id="card-dialog-title">New card</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="f-title">Title <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-title" name="title" required maxlength="120" autocomplete="off" aria-describedby="f-title-err">
+          <p class="field-error" id="f-title-err" hidden>Give the card a title.</p>
+        </div>
+        <div class="field">
+          <label for="f-desc">Description</label>
+          <textarea id="f-desc" name="description" rows="4" maxlength="1000"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-column">Column</label>
+            <select id="f-column" name="column"></select>
+          </div>
+          <div class="field">
+            <label for="f-priority">Priority</label>
+            <select id="f-priority" name="priority">
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-due">Due date</label>
+            <input id="f-due" name="due" type="date">
+          </div>
+          <div class="field">
+            <label for="f-assignee">Assignee</label>
+            <select id="f-assignee" name="assignee"></select>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Labels</legend>
+          <div class="label-picker" id="f-labels"></div>
+        </fieldset>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-danger-ghost" id="card-delete">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          Delete
+        </button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save card</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Column dialog -->
+  <dialog class="modal modal-sm" id="column-dialog" aria-labelledby="column-dialog-title">
+    <form id="column-form" method="dialog" novalidate>
+      <header class="modal-head">
+        <h2 id="column-dialog-title">Add column</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="c-title">Column name <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-title" name="title" required maxlength="40" autocomplete="off" aria-describedby="c-title-err">
+          <p class="field-error" id="c-title-err" hidden>Give the column a name.</p>
+        </div>
+        <div class="field">
+          <label for="c-limit">WIP limit</label>
+          <input id="c-limit" name="limit" type="number" min="0" max="99" inputmode="numeric" aria-describedby="c-limit-hint">
+          <p class="hint" id="c-limit-hint">Leave empty or 0 for no limit. Columns over their limit are highlighted.</p>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save column</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Shortcuts dialog -->
+  <dialog class="modal modal-sm" id="help-dialog" aria-labelledby="help-title">
+    <header class="modal-head">
+      <h2 id="help-title">Keyboard shortcuts</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <dl class="shortcuts">
+        <div><dt><kbd>N</kbd></dt><dd>New card</dd></div>
+        <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Move focus between cards</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>Open focused card</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd></dt><dd>Move card to previous / next column</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Reorder card within column</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Open the focused card’s actions menu</dd></div>
+        <div><dt><kbd>Delete</kbd></dt><dd>Delete focused card (undo available)</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show this help</dd></div>
+      </dl>
+      <p class="hint">Touch: long-press a card (or drag its grip) to move it. Mouse: just drag.</p>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="announcer" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

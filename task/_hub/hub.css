@@ -1,0 +1,75 @@
+/* /task hub — extends the portfolio's /style.css */
+
+.hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.hub-stats li {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(23, 23, 23, 0.7);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hub-stats strong {
+  color: var(--text);
+}
+
+/* Category colour on cards */
+.project[data-category="ui"] { --cat: var(--green); }
+.project[data-category="app"] { --cat: var(--blue); }
+.project[data-category="game"] { --cat: var(--orange); }
+.project[data-category="template"] { --cat: var(--purple); }
+
+.project .project__kicker {
+  color: var(--cat, var(--neon));
+}
+
+.project__media img {
+  object-position: top center;
+}
+
+.project__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Command snippets */
+.cmd {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #050505;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.cmd code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #d9ffd0;
+  white-space: pre;
+}
+
+.grid > * {
+  min-width: 0;
+}
