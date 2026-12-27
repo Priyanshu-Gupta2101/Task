@@ -1,0 +1,95 @@
+{
+  "title": "World Knowledge Quiz",
+  "description": "Test your knowledge of space, science, geography and art.",
+  "settings": {
+    "randomizeQuestions": true,
+    "randomizeOptions": true,
+    "passingScore": 70,
+    "timeLimit": 30
+  },
+  "messages": {
+    "correctAnswer": "Spot on!",
+    "wrongAnswer": "Not quite.",
+    "timeUp": "Time's up!",
+    "pass": "Brilliant, you passed!",
+    "fail": "Good effort. Have another go?"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the largest planet in our solar system?",
+      "questionImage": "quiz/solar.jpeg",
+      "options": [
+        { "text": "Saturn", "image": "quiz/saturn.jpeg" },
+        { "text": "Jupiter", "image": "quiz/jupiter.jpeg" },
+        { "text": "Neptune", "image": "quiz/neptune.jpeg" },
+        { "text": "Uranus", "image": "quiz/uranus.jpeg" }
+      ],
+      "correctAnswers": ["Jupiter"],
+      "explanation": "Jupiter is the largest planet in our solar system, with more than twice the mass of all the other planets combined."
+    },
+    {
+      "id": 2,
+      "question": "Which of these elements are noble gases?",
+      "questionImage": "quiz/gas_cloud.jpeg",
+      "options": [
+        { "text": "Helium", "badge": "He" },
+        { "text": "Neon", "badge": "Ne" },
+        { "text": "Oxygen", "badge": "O" },
+        { "text": "Argon", "badge": "Ar" }
+      ],
+      "correctAnswers": ["Helium", "Neon", "Argon"],
+      "explanation": "Helium, neon and argon are noble gases with full outer electron shells. Oxygen is highly reactive."
+    },
+    {
+      "id": 3,
+      "question": "What is the capital of Japan?",
+      "questionImage": "quiz/japan.jpeg",
+      "options": [
+        { "text": "Seoul", "image": "quiz/seoul.jpeg" },
+        { "text": "Beijing", "image": "quiz/beijing.jpeg" },
+        { "text": "Tokyo", "image": "quiz/tokyo.jpeg" },
+        { "text": "Bangkok", "image": "quiz/bangkok.jpeg" }
+      ],
+      "correctAnswers": ["Tokyo"],
+      "explanation": "Tokyo is Japan's capital and its largest city."
+    },
+    {
+      "id": 4,
+      "question": "Which of these paintings are by Vincent van Gogh?",
+      "questionImage": "quiz/vincent.jpeg",
+      "options": [
+        { "text": "The Starry Night", "badge": "🌌" },
+        { "text": "The Persistence of Memory", "badge": "🕰️" },
+        { "text": "Sunflowers", "badge": "🌻" },
+        { "text": "The Scream", "badge": "😱" }
+      ],
+      "correctAnswers": ["The Starry Night", "Sunflowers"],
+      "explanation": "The Starry Night and Sunflowers are by Van Gogh. The Persistence of Memory is by Salvador Dalí and The Scream is by Edvard Munch."
+    },
+    {
+      "id": 5,
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        { "text": "Ag", "badge": "47" },
+        { "text": "Fe", "badge": "26" },
+        { "text": "Au", "badge": "79" },
+        { "text": "Cu", "badge": "29" }
+      ],
+      "correctAnswers": ["Au"],
+      "explanation": "Au comes from the Latin word for gold, aurum. (The small numbers are atomic numbers.)"
+    },
+    {
+      "id": 6,
+      "question": "Which ocean is the largest?",
+      "options": [
+        { "text": "Atlantic", "badge": "🌊" },
+        { "text": "Indian", "badge": "🌊" },
+        { "text": "Pacific", "badge": "🌊" },
+        { "text": "Arctic", "badge": "🧊" }
+      ],
+      "correctAnswers": ["Pacific"],
+      "explanation": "The Pacific covers about a third of Earth's surface, more than all the land combined."
+    }
+  ]
+}

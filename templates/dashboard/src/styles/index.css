@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based so the theme toggle (light / dark / system) can control it. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every colour in the UI comes from these variables.
+ * --brand is overwritten at runtime from `site.brandColor` (src/config/site.ts);
+ * the value here is only the pre-hydration fallback.
+ */
+:root {
+  --brand: #4f46e5;
+  --brand-foreground: #ffffff;
+
+  --background: #f6f6f8;
+  --surface: #ffffff;
+  --surface-muted: #f1f1f4;
+  --border: #e3e3e8;
+  --border-strong: #cfd0d6;
+  --foreground: #17171c;
+  --muted-foreground: #5c5d67;
+  --overlay: rgb(15 17 21 / 0.45);
+
+  --primary-text: color-mix(in oklab, var(--brand) 88%, black);
+  --primary-soft: color-mix(in oklab, var(--brand) 10%, transparent);
+
+  --danger: #c62f2f;
+  --danger-soft: #fdecec;
+  --success: #12733a;
+  --success-soft: #e6f5ec;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3dc;
+
+  /* Charts (validated categorical slot 1 + recessive chrome) */
+  --chart-1: #2a78d6;
+  --chart-grid: #ebebef;
+  --chart-axis: #c3c2c9;
+  --chart-label: #6f707a;
+
+  color-scheme: light;
+}
+
+.dark {
+  --brand-foreground: #ffffff;
+
+  --background: #0e1014;
+  --surface: #16181d;
+  --surface-muted: #1d2026;
+  --border: #2a2d35;
+  --border-strong: #3a3e48;
+  --foreground: #ececef;
+  --muted-foreground: #a2a4ae;
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --primary-text: color-mix(in oklab, var(--brand) 55%, white);
+  --primary-soft: color-mix(in oklab, var(--brand) 22%, transparent);
+
+  --danger: #f07575;
+  --danger-soft: rgb(240 117 117 / 0.12);
+  --success: #4cc985;
+  --success-soft: rgb(76 201 133 / 0.12);
+  --warning: #f2b84b;
+  --warning-soft: rgb(242 184 75 / 0.12);
+
+  --chart-1: #3987e5;
+  --chart-grid: #24272e;
+  --chart-axis: #3a3e48;
+  --chart-label: #8d909a;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-overlay: var(--overlay);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-label: var(--chart-label);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--primary-text);
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

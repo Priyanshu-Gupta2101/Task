@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaultline — Secure, Decentralised Asset Management</title>
+    <meta
+      name="description"
+      content="Vaultline is a fictional decentralised asset-management platform — a landing-page UI sample by Priyanshu Gupta."
+    />
+    <meta name="theme-color" content="#07060f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5dfc'/%3E%3Cpath d='M9 11l7 12 7-12' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__inner">
+        <a class="logo" href="#top" aria-label="Vaultline home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M9 11l7 12 7-12" /></svg>
+          Vaultline
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+          <span class="sr-only">Open menu</span>
+          <span class="menu-btn__bars" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Primary" data-nav>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn--sm btn--ghost nav__cta" href="#newsletter">Get early access</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="pill"><span class="pill__dot"></span> Now in public beta · 0% custody risk</p>
+            <h1>Own your assets.<br /><span class="grad">Not the risk.</span></h1>
+            <p class="lead">
+              Vaultline is a decentralised asset-management platform: self-custody security, real-time
+              transparency and institutional-grade risk tools — without a middleman holding your keys.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#pricing">Start free trial</a>
+              <a class="btn btn--ghost" href="#how">See how it works →</a>
+            </div>
+            <dl class="hero__stats">
+              <div><dt>Assets secured</dt><dd>$4.2B+</dd></div>
+              <div><dt>Avg. settlement</dt><dd>2.1s</dd></div>
+              <div><dt>Uptime</dt><dd>99.99%</dd></div>
+            </dl>
+          </div>
+          <div class="hero__art">
+            <div class="glow" aria-hidden="true"></div>
+            <img src="./assets/hero-globe.png" width="600" height="600" alt="Stylised world map with glowing network links between continents" fetchpriority="high" />
+            <div class="float-card float-card--a" aria-hidden="true">
+              <span class="float-card__label">Portfolio</span>
+              <span class="float-card__value">+12.4%</span>
+              <svg viewBox="0 0 100 30" class="spark"><polyline points="0,24 15,20 30,22 45,14 60,16 75,8 100,4" /></svg>
+            </div>
+            <div class="float-card float-card--b" aria-hidden="true">
+              <span class="float-card__label">Risk score</span>
+              <span class="float-card__value float-card__value--ok">Low · 18</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust strip -->
+      <section class="trust" aria-label="Trusted by">
+        <div class="wrap">
+          <p>Trusted by funds, DAOs and treasuries worldwide</p>
+          <ul>
+            <li>NORTHWIND</li><li>Halcyon&nbsp;DAO</li><li>Quanta</li><li>meridian.</li><li>ORBITAL</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow">Key features</p>
+            <h2>Everything you need to manage assets on-chain</h2>
+            <p class="lead">Built for individuals and teams who want bank-grade security without giving up control.</p>
+          </header>
+          <div class="features">
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+              <h3>Secure asset storage</h3>
+              <p>Multi-party computation and hardware-backed encryption. Your keys never sit in one place.</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 5-6" /></svg></span>
+              <h3>Risk assessment tools</h3>
+              <p>Live exposure, volatility and counterparty scoring across every wallet and protocol you use.</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3" /><circle cx="5" cy="19" r="3" /><circle cx="19" cy="19" r="3" /><path d="M12 8v4M10 14l-3 3M14 14l3 3" /></svg></span>
+              <h3>Decentralised governance</h3>
+              <p>Community-voted upgrades and transparent treasury rules — no opaque decisions behind closed doors.</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg></span>
+              <h3>Real-time transparency</h3>
+              <p>Every movement is verifiable on-chain and mirrored in a clean, auditable activity feed.</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 23l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></span>
+              <h3>Deep liquidity</h3>
+              <p>Smart order routing across DEXs and OTC desks finds the best price for every trade.</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
+              <h3>Team permissions</h3>
+              <p>Role-based approvals and spending policies, so treasuries move fast without single points of failure.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section section--alt" id="how">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>From sign-up to secured in three steps</h2>
+          </header>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__n">1</span>
+              <h3>Create your vault</h3>
+              <p>Generate a distributed key in minutes — no seed phrase on a sticky note.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__n">2</span>
+              <h3>Connect your assets</h3>
+              <p>Link wallets and exchanges. We map positions and exposure automatically.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__n">3</span>
+              <h3>Manage with confidence</h3>
+              <p>Set policies, track risk in real time and move assets with multi-party approval.</p>
+            </li>
+          </ol>
+
+          <div class="benefits">
+            <div class="benefit reveal"><strong>Increased transparency</strong><span>Track every asset in real time, verifiable on-chain.</span></div>
+            <div class="benefit reveal"><strong>Reduced counterparty risk</strong><span>No custodian to fail, freeze or misplace your funds.</span></div>
+            <div class="benefit reveal"><strong>Improved liquidity</strong><span>Buy and sell faster with aggregated market depth.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section" id="pricing">
+        <div class="wrap">
+          <header class="section__head section__head--center reveal">
+            <p class="eyebrow">Pricing</p>
+            <h2>Simple plans that scale with you</h2>
+            <p class="lead">Upgrade, downgrade or cancel anytime. All plans include a 14-day free trial.</p>
+            <div class="billing" role="group" aria-label="Billing period">
+              <button type="button" aria-pressed="true" data-billing="monthly">Monthly</button>
+              <button type="button" aria-pressed="false" data-billing="yearly">Yearly <span class="save">−20%</span></button>
+            </div>
+          </header>
+          <div class="plans">
+            <article class="plan reveal">
+              <h3>Basic</h3>
+              <p class="plan__desc">For individuals managing their own assets.</p>
+              <p class="plan__price"><span data-price-monthly="10" data-price-yearly="8">$10</span><small>/mo</small></p>
+              <ul class="checks">
+                <li>Secure asset storage</li>
+                <li>Risk assessment tools</li>
+                <li>Up to 5 wallets</li>
+                <li>Email support</li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="#newsletter">Start free trial</a>
+            </article>
+            <article class="plan plan--featured reveal">
+              <span class="plan__badge">Most popular</span>
+              <h3>Pro</h3>
+              <p class="plan__desc">For businesses, funds and DAOs.</p>
+              <p class="plan__price"><span data-price-monthly="30" data-price-yearly="24">$30</span><small>/mo</small></p>
+              <ul class="checks">
+                <li>Everything in Basic</li>
+                <li>Decentralised governance</li>
+                <li>Team roles &amp; approvals</li>
+                <li>Unlimited wallets</li>
+                <li>24/7 priority support</li>
+              </ul>
+              <a class="btn btn--primary btn--block" href="#newsletter">Start free trial</a>
+            </article>
+            <article class="plan reveal">
+              <h3>Enterprise</h3>
+              <p class="plan__desc">For institutions and high-volume treasuries.</p>
+              <p class="plan__price"><span>Custom</span></p>
+              <ul class="checks">
+                <li>Everything in Pro</li>
+                <li>Dedicated account manager</li>
+                <li>Custom policies &amp; SLAs</li>
+                <li>On-prem key shards</li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="#newsletter">Contact sales</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section section--alt" aria-labelledby="t-title">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow">Testimonials</p>
+            <h2 id="t-title">Loved by people who hate custody risk</h2>
+          </header>
+          <div class="quotes">
+            <figure class="quote reveal">
+              <blockquote>“Intuitive and easy to use. I feel far more confident managing our treasury now.”</blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">AR</span><span><strong>Aria Rhodes</strong>CEO, Northwind Labs</span></figcaption>
+            </figure>
+            <figure class="quote reveal">
+              <blockquote>“The transparency and security features are a game changer. Audits went from weeks to hours.”</blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">DM</span><span><strong>Dev Mehta</strong>CFO, Quanta Capital</span></figcaption>
+            </figure>
+            <figure class="quote reveal">
+              <blockquote>“The risk tools are incredibly helpful — I can't imagine managing positions without them.”</blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">LK</span><span><strong>Lena Kova</strong>Investor, Orbital Ventures</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="wrap wrap--narrow">
+          <header class="section__head section__head--center reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2>Questions, answered</h2>
+          </header>
+          <div class="faq reveal">
+            <details>
+              <summary>Does Vaultline ever hold my keys?</summary>
+              <p>No. Keys are split into shards using multi-party computation. No single party — including us — can move your assets alone.</p>
+            </details>
+            <details>
+              <summary>Which chains and assets are supported?</summary>
+              <p>All major EVM chains plus Bitcoin and Solana, with new networks added by governance vote.</p>
+            </details>
+            <details>
+              <summary>Can I cancel anytime?</summary>
+              <p>Yes. Plans are month-to-month or yearly, and your assets always remain in your control.</p>
+            </details>
+            <details>
+              <summary>Is there a free trial?</summary>
+              <p>Every plan includes a 14-day free trial with full features. No credit card required.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section" id="newsletter">
+        <div class="wrap">
+          <div class="cta reveal">
+            <div>
+              <h2>Get early access</h2>
+              <p>Join 12,000+ people getting product updates and market insights. No spam, ever.</p>
+            </div>
+            <form class="signup" novalidate data-signup>
+              <label class="sr-only" for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              <button class="btn btn--primary" type="submit">Subscribe</button>
+              <p class="signup__msg" role="status" aria-live="polite" data-signup-msg></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>© <span data-year>2026</span> Vaultline (fictional). UI sample by <a href="/">Priyanshu Gupta</a>.</p>
+        <nav aria-label="Footer">
+          <a href="#faq">FAQ</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/task/">More samples</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

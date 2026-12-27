@@ -1,0 +1,82 @@
+[
+  {
+    "id": "beach-day",
+    "title": "Beach Day",
+    "image1": "puzzles/beach-a.jpg",
+    "image2": "puzzles/beach-b.jpg",
+    "width": 592,
+    "height": 567,
+    "timeLimit": 90,
+    "pointsPerFind": 100,
+    "penaltyPerMiss": 20,
+    "differences": [
+      {
+        "id": "beach-umbrella",
+        "shape": "circle",
+        "label": "The umbrella's yellow panel has a different corner",
+        "coordinates": { "x": 316, "y": 204, "radius": 22 }
+      },
+      {
+        "id": "beach-chest",
+        "shape": "rectangle",
+        "label": "The picnic chest lost its left handle",
+        "coordinates": { "x": 384, "y": 424, "width": 44, "height": 32 }
+      },
+      {
+        "id": "beach-ball",
+        "shape": "circle",
+        "label": "The beach ball's stripes changed",
+        "coordinates": { "x": 548, "y": 540, "radius": 28 }
+      }
+    ]
+  },
+  {
+    "id": "london-dusk",
+    "title": "London at Dusk",
+    "image1": "puzzles/london-a.jpg",
+    "image2": "puzzles/london-b.jpg",
+    "width": 720,
+    "height": 938,
+    "timeLimit": 150,
+    "pointsPerFind": 100,
+    "penaltyPerMiss": 25,
+    "differences": [
+      {
+        "id": "london-finial",
+        "shape": "rectangle",
+        "label": "The ornament on top of the clock tower is gone",
+        "coordinates": { "x": 194, "y": 112, "width": 28, "height": 48 }
+      },
+      {
+        "id": "london-clock",
+        "shape": "circle",
+        "label": "The right-hand clock face has no hands",
+        "coordinates": { "x": 256, "y": 496, "radius": 30 }
+      },
+      {
+        "id": "london-plane",
+        "shape": "circle",
+        "label": "The aeroplane in the sky has vanished",
+        "coordinates": { "x": 408, "y": 620, "radius": 22 }
+      },
+      {
+        "id": "london-flag",
+        "shape": "triangle",
+        "label": "The flag on the flagpole is missing",
+        "coordinates": { "x": 482, "y": 678, "width": 44, "height": 46 }
+      },
+      {
+        "id": "london-chimney",
+        "shape": "rectangle",
+        "label": "A chimney on the right-hand roof was removed",
+        "coordinates": { "x": 690, "y": 616, "width": 30, "height": 70 }
+      },
+      {
+        "id": "london-window",
+        "shape": "rectangle",
+        "label": "One of the dormer windows has been bricked over",
+        "coordinates": { "x": 586, "y": 768, "width": 28, "height": 40 }
+      }
+    ]
+  }
+]
